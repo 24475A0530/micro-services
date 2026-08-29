@@ -1,0 +1,44 @@
+{
+  "name": "omniflex-microservices-platform",
+  "version": "1.0.0",
+  "description": "Enterprise Full-Stack Microservices Architecture Platform",
+  "private": true,
+  "license": "UNLICENSED",
+  "workspaces": [
+    "services/*",
+    "gateway",
+    "frontend",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "npm install",
+    "build": "tsc -b",
+    "start": "concurrently \"npm run start --workspaces --if-present\"",
+    "start:gateway": "npm --prefix gateway start",
+    "start:frontend": "npm --prefix frontend start",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:integration": "node tests/integration-runner.js",
+    "docker:up": "docker-compose up -d --build",
+    "docker:down": "docker-compose down",
+    "seed": "node migrations/seed-data.js"
+  },
+  "keywords": [
+    "microservices",
+    "nestjs",
+    "react",
+    "grpc",
+    "kafka",
+    "postgresql",
+    "redis",
+    "docker",
+    "kubernetes",
+    "saga-pattern"
+  ],
+  "author": "OmniFlex Engineering",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "jest": "^29.7.0",
+    "typescript": "^5.3.3"
+  }
+}
