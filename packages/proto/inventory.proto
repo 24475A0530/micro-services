@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  rpc ReserveStock (ReserveStockRequest) returns (ReserveStockResponse);
+  rpc ReleaseStock (ReleaseStockRequest) returns (ReleaseStockResponse);
+  rpc DeductStock (DeductStockRequest) returns (DeductStockResponse);
+  rpc GetWarehouseStock (GetWarehouseStockRequest) returns (GetWarehouseStockResponse);
+}
+
+message ReserveItem {
+  string productId = 1;
+  int32 quantity = 2;
+}
+
+message ReserveStockRequest {
+  string reservationId = 1;
+  string orderId = 2;
+  repeated ReserveItem items = 3;
+}
+
+message ReserveStockResponse {
+  bool success = 1;
+  string reservationId = 2;
+  string errorMessage = 3;
+}
+
+message ReleaseStockRequest {
+  string reservationId = 1;
+  string reason = 2;
+}
+
+message ReleaseStockResponse {
+  bool success = 1;
+}
+
+message DeductStockRequest {
+  string reservationId = 1;
+}
+
+message DeductStockResponse {
+  bool success = 1;
+}
+
+message GetWarehouseStockRequest {
+  string warehouseId = 1;
+  string productId = 2;
+}
+
+message GetWarehouseStockResponse {
+  string warehouseId = 1;
+  string productId = 2;
+  int32 totalQuantity = 3;
+  int32 reservedQuantity = 4;
+  int32 availableQuantity = 5;
+}

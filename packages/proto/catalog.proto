@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package catalog;
+
+service CatalogService {
+  rpc GetProductById (GetProductRequest) returns (ProductResponse);
+  rpc CheckStockAvailability (CheckStockRequest) returns (CheckStockResponse);
+  rpc UpdateProductStock (UpdateStockRequest) returns (UpdateStockResponse);
+  rpc BatchGetProducts (BatchGetProductsRequest) returns (BatchGetProductsResponse);
+}
+
+message GetProductRequest {
+  string productId = 1;
+}
+
+message ProductResponse {
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  string description = 4;
+  double price = 5;
+  int32 stockQuantity = 6;
+  string category = 7;
+  bool isAvailable = 8;
+  repeated string tags = 9;
+}
+
+message CheckStockRequest {
+  string productId = 1;
+  int32 requiredQuantity = 2;
+}
+
+message CheckStockResponse {
+  bool isAvailable = 1;
+  int32 currentStock = 2;
+}
+
+message UpdateStockRequest {
+  string productId = 1;
+  int32 delta = 2;
+  string reason = 3;
+}
+
+message UpdateStockResponse {
+  bool success = 1;
+  int32 newStock = 2;
+}
+
+message BatchGetProductsRequest {
+  repeated string productIds = 1;
+}
+
+message BatchGetProductsResponse {
+  repeated ProductResponse products = 1;
+}

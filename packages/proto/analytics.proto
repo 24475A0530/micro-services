@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package analytics;
+
+service AnalyticsService {
+  rpc TrackEvent (TrackEventRequest) returns (TrackEventResponse);
+  rpc GetMetricsSummary (GetMetricsRequest) returns (GetMetricsResponse);
+}
+
+message TrackEventRequest {
+  string eventId = 1;
+  string eventName = 2;
+  string userId = 3;
+  string sourceService = 4;
+  map<string, string> properties = 5;
+  int64 timestamp = 6;
+}
+
+message TrackEventResponse {
+  bool success = 1;
+}
+
+message GetMetricsRequest {
+  int64 startTime = 1;
+  int64 endTime = 2;
+  string metricType = 3;
+}
+
+message MetricDataPoint {
+  int64 timestamp = 1;
+  string label = 2;
+  double value = 3;
+}
+
+message GetMetricsResponse {
+  string metricType = 1;
+  repeated MetricDataPoint dataPoints = 2;
+  double aggregateTotal = 3;
+}
