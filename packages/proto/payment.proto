@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package payment;
+
+service PaymentService {
+  rpc ProcessPayment (PaymentRequest) returns (PaymentResponse);
+  rpc RefundPayment (RefundRequest) returns (RefundResponse);
+  rpc GetLedgerEntries (GetLedgerRequest) returns (GetLedgerResponse);
+}
+
+message PaymentRequest {
+  string transactionId = 1;
+  string orderId = 2;
+  string userId = 3;
+  double amount = 4;
+  string currency = 5;
+  string paymentMethod = 6;
+  string token = 7;
+}
+
+message PaymentResponse {
+  bool success = 1;
+  string transactionId = 2;
+  string status = 3;
+  string authorizationCode = 4;
+  string errorMessage = 5;
+  int64 timestamp = 6;
+}
+
+message RefundRequest {
+  string transactionId = 1;
+  double amount = 2;
+  string reason = 3;
+}
+
+message RefundResponse {
+  bool success = 1;
+  string refundId = 2;
+  string status = 3;
+}
+
+message LedgerEntry {
+  string id = 1;
+  string transactionId = 2;
+  string accountType = 3;
+  string entryType = 4; // DEBIT or CREDIT
+  double amount = 5;
+  string currency = 6;
+  int64 timestamp = 7;
+}
+
+message GetLedgerRequest {
+  string transactionId = 1;
+}
+
+message GetLedgerResponse {
+  repeated LedgerEntry entries = 1;
+}

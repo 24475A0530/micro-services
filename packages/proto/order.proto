@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+  rpc GetOrder (GetOrderRequest) returns (OrderResponse);
+  rpc ProcessSagaStep (SagaStepRequest) returns (SagaStepResponse);
+  rpc CancelOrder (CancelOrderRequest) returns (CancelOrderResponse);
+}
+
+message OrderItem {
+  string productId = 1;
+  string sku = 2;
+  string name = 3;
+  int32 quantity = 4;
+  double unitPrice = 5;
+  double totalPrice = 6;
+}
+
+message GetOrderRequest {
+  string orderId = 1;
+}
+
+message OrderResponse {
+  string orderId = 1;
+  string userId = 2;
+  string status = 3;
+  double totalAmount = 4;
+  repeated OrderItem items = 5;
+  string shippingAddress = 6;
+  int64 createdAt = 7;
+  int64 updatedAt = 8;
+  string sagaState = 9;
+}
+
+message SagaStepRequest {
+  string orderId = 1;
+  string stepName = 2;
+  string stepStatus = 3;
+  string payloadJson = 4;
+}
+
+message SagaStepResponse {
+  bool success = 1;
+  string nextAction = 2;
+}
+
+message CancelOrderRequest {
+  string orderId = 1;
+  string reason = 2;
+}
+
+message CancelOrderResponse {
+  bool success = 1;
+  string status = 2;
+}
