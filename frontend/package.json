@@ -1,0 +1,21 @@
+{
+  "name": "@omniflex/frontend",
+  "version": "1.0.0",
+  "description": "OmniFlex React + TypeScript Storefront & Operator Dashboard",
+  "private": true,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.3.3"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test"
+  }
+}
